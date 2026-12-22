@@ -17,15 +17,7 @@ a scope change - raise it rather than introducing one.
 hand-edit `spec.html`. Edit `SPEC.md`, re-run `python tools/build_spec.py`, and commit
 both. The generated output is committed precisely so Vercel still deploys with zero build.
 
-**Deploys are automatic.** The GitHub repo is connected to the Vercel project, so a push
-to `main` ships to production. `vercel deploy --prod --yes` still works for an out-of-band
-deploy, but it is not the normal path.
-
-**Preview builds are deliberately off.** `ignoreCommand` in `vercel.json` exits 0 for any
-non-production `VERCEL_ENV`, which tells Vercel to skip the build; production exits 1 and
-builds. Vercel has no native "previews off, production on" toggle: `git.deploymentEnabled`
-defaults *unspecified* branches to `true`, so listing `main` alone would not suppress
-future branches. Do not replace `ignoreCommand` with that.
+**A merge does not deploy.** `git.deploymentEnabled` is `false` in `vercel.json`, so Vercel builds nothing for a push, on any branch. To deploy, check out the merged `main` and run `vercel deploy --prod`. Run `vercel link` once in a new clone. Get confirmation first (see "Outward actions require confirmation").
 
 > **A build spec exists at `docs/handoff.md` but is gitignored and local-only.** If you
 > have it, read it first: it carries the locked decisions, canonical SVG source, file
